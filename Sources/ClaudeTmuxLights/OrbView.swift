@@ -161,11 +161,17 @@ struct OrbView: View {
     private var glow: LampPalette? { lit ?? (theme.finish.shellLightsLens ? rim : nil) }
     private var legendColor: Color { glow?.legend ?? rim?.top ?? theme.unlitLegend }
 
+    private var bowlHalo: Color {
+        guard theme.finish == .fishbowl else { return .clear }
+        return lit.map { $0.top.opacity(0.9) } ?? theme.unlitLens
+    }
+
     private static let restingPulse = 0.8
 
     var body: some View {
         let animates = look == .waiting && !reduceMotion && pulseOverride == nil
-        TimelineView(.animation(paused: !animates)) { context in
+        // A fishbowl redraws a whole scene each time, so it pulses at a gentler frame rate.
+        TimelineView(.animation(minimumInterval: theme.finish == .fishbowl ? 1.0 / 30 : nil, paused: !animates)) { context in
             let phase = 0.5 + 0.5 * sin(context.date.timeIntervalSinceReferenceDate * 2 * .pi / Motion.pulsePeriod)
             let wave = phase * phase * (3 - 2 * phase)
             let burst = animates ? Burst.progress(since: burstStart, at: context.date) : nil
@@ -229,6 +235,11 @@ struct OrbView: View {
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
                 .frame(width: Metrics.lampSize - 6)
+                // In a bowl the number sits in the water, below the surface, and keeps a soft halo so a
+                // fish passing behind it doesn't swallow it.
+                .shadow(color: bowlHalo, radius: 1.2)
+                .shadow(color: bowlHalo, radius: 1.2)
+                .offset(y: theme.finish == .fishbowl ? 1.5 : 0)
         }
         .scaleEffect(burstScale(burst))
         .frame(width: Metrics.socketSize, height: Metrics.socketSize)

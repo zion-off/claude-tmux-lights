@@ -38,7 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .store(in: &subscriptions)
 
         BurstOverlay.shared.anchor = panel
-        WaterSlosh.shared.watch(panel)
+        BowlSenses.shared.watch(panel)
         panel.orderFrontRegardless()
     }
 

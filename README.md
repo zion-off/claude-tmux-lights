@@ -10,13 +10,27 @@ A floating macOS panel with one lamp per Claude Code session running in tmux.
 | Blue | Busy |
 | Blue ring | Only a background shell command is running |
 | Dark | Idle |
-
-Pick a look in Settings: Default, Glass, Jewel, Traffic Light, Frosted or Fishbowl.
 | Dashed ring | Unknown status |
 | Dimmed `–` | Place not connected (see [Troubleshooting](#troubleshooting)) |
 | Tiny dot | All places connected, no Claudes running |
 
 The number on a lamp is the tmux window index. Thin lines separate tmux sessions and places. A window with several Claudes in split panes shows the one that most needs you.
+
+Pick a look in Settings: Default, Glass, Jewel, Traffic Light, Frosted or Fishbowl.
+
+## The Fishbowl
+
+Each bowl has its own goldfish, and you can play with it.
+
+| You | The bowl |
+| --- | --- |
+| Move the pointer nearby | The fish swims over to watch |
+| Click the water | A knock on the glass: the fish darts to the far side |
+| Click the open top | Food drops in and the fish comes up to eat it |
+| Run the pointer along the surface | Waves |
+| Drag the panel | The water sloshes. Drag hard and some spills; shake it and the fish gets dizzy |
+
+The fish also shows what its Claude is doing. It swims laps while busy, waits near the top and leaps out of the water when it needs you, rests near the bottom when idle, and is fed after a job of five seconds or more. With Reduce Motion on, the bowls hold still.
 
 ## Requirements
 
