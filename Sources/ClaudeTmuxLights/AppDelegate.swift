@@ -58,7 +58,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let panel = FloatingPanel(
             contentRect: NSRect(origin: .zero, size: size),
-            styleMask: [.borderless],
+            // Clicking the panel, to drag it or to tap a fishbowl, leaves the keyboard with your terminal.
+            styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
             defer: false
         )
@@ -68,6 +69,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.hasShadow = false
         panel.isMovableByWindowBackground = true
         panel.hidesOnDeactivate = false
+        panel.becomesKeyOnlyIfNeeded = true
+        // The app is rarely the active one, so tooltips mustn't depend on it.
+        panel.allowsToolTipsWhenApplicationIsInactive = true
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
 
         if !panel.setFrameUsingName(Self.frameName) { placeTopRight(panel, size) }
@@ -95,6 +99,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if settingsWindow == nil { settingsWindow = SettingsWindowController(prefs: prefs) }
         NSApp.activate()
         settingsWindow?.window?.makeKeyAndOrderFront(nil)
+        // The panel doesn't activate the app, so don't count on that to bring the window forward.
+        settingsWindow?.window?.orderFrontRegardless()
     }
 
     private func applyLevel(_ onTop: Bool) {
